@@ -1,7 +1,7 @@
 {
   id: 20261113,
   name: '本地订阅-开屏广告',
-  version: 21,
+  version: 22,
   author: 'local',
   globalGroups: [],
   apps: [
@@ -1366,6 +1366,28 @@
             {
               key: 0,
               matches: '[desc="我知道了"][clickable=true]',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'com.ss.android.auto',
+      name: '懂车帝',
+      groups: [
+        {
+          key: 0,
+          name: '开屏广告',
+          order: -10,
+          matchTime: 10000,
+          actionMaximum: 1,
+          actionDelay: 200,
+          resetMatch: 'app',
+          activityIds: 'com.ss.android.auto.activity.SplashActivity',
+          rules: [
+            {
+              key: 0,
+              matches: '[vid="splash_skip_btn_layout"]',
             },
           ],
         },
