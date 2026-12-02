@@ -1,7 +1,7 @@
 {
   id: 20261113,
   name: '本地订阅-开屏广告',
-  version: 22,
+  version: 23,
   author: 'local',
   globalGroups: [],
   apps: [
@@ -22,6 +22,22 @@
             {
               key: 0,
               matches: '[vid="homesplash_close_fullscreen"]',
+            },
+          ],
+        },
+        {
+          key: 1,
+          name: '开屏广告',
+          order: -10,
+          matchTime: 10000,
+          actionMaximum: 1,
+          actionDelay: 200,
+          resetMatch: 'app',
+          activityIds: 'com.cainiao.wireless.homepage.view.activity.AdsActivity',
+          rules: [
+            {
+              key: 0,
+              matches: '[vid="fanti_ad_count_and_skip_container_ex"]',
             },
           ],
         },
