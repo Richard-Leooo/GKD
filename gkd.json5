@@ -1,7 +1,7 @@
 {
   id: 20261113,
   name: '本地订阅-开屏广告',
-  version: 24,
+  version: 25,
   author: 'local',
   globalGroups: [],
   apps: [
@@ -38,6 +38,22 @@
             {
               key: 0,
               matches: '[vid="fanti_ad_count_and_skip_container_ex"]',
+            },
+          ],
+        },
+        {
+          key: 2,
+          name: '开屏广告',
+          order: -10,
+          activityIds: 'com.cainiao.wireless.homepage.view.activity.AdsActivity',
+          matchTime: 10000,
+          actionMaximum: 1,
+          actionDelay: 200,
+          resetMatch: 'app',
+          rules: [
+            {
+              key: 0,
+              matches: '[text^="跳过"][text.length<=6][width<500 && height<300][visibleToUser=true]',
             },
           ],
         },
