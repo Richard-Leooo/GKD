@@ -1,7 +1,7 @@
 {
   id: 20261113,
   name: '本地订阅-开屏广告',
-  version: 26,
+  version: 27,
   author: 'local',
   globalGroups: [],
   apps: [
@@ -79,6 +79,10 @@
             {
               key: 1,
               matches: '[text^="跳过"][text.length<=6][width<500 && height<300][visibleToUser=true]',
+            },
+            {
+              key: 2,
+              matches: '[vid="tv_skip_ad"]',
             },
           ],
         },
