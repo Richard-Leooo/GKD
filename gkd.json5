@@ -1,7 +1,7 @@
 {
   id: 20261113,
   name: '本地订阅-开屏广告',
-  version: 32,
+  version: 34,
   author: 'local',
   globalGroups: [],
   apps: [
@@ -6325,6 +6325,1785 @@
               matches: '[id="android:id/content"] > ViewGroup[childCount=3] >2 ViewGroup[childCount>1] > ImageView[clickable=true][index=parent.childCount.minus(1)]',
             },
           ],
+        },
+      ],
+    },
+    {
+      id: 'com.google.android.gm',
+      name: 'Gmail',
+      groups: [
+        {
+          key: 1,
+          name: '分段广告-信息流广告',
+          fastQuery: true,
+          rules: [
+            {
+              key: 0,
+              matches: '[id="com.google.android.gm:id/basic_ad_teaser_info_icon" || id="com.google.android.gm:id/button_chip_ad_teaser_info_icon"]',
+              snapshotUrls: [
+                'https://i.gkd.li/i/13255698',
+                'https://i.gkd.li/i/13255698',
+              ],
+            },
+            {
+              preKeys: [
+                0,
+              ],
+              key: 1,
+              matches: 'Button[visibleToUser=true][text="屏蔽此广告" || text^="Block" || desc="屏蔽"] <<n [vid="my_ad_center_dialog"]',
+              snapshotUrls: [
+                'https://i.gkd.li/i/13255700',
+                'https://i.gkd.li/i/13724271',
+                'https://i.gkd.li/i/20585351',
+              ],
+            },
+            {
+              preKeys: [
+                1,
+              ],
+              key: 2,
+              matches: 'Button[visibleToUser=true][text="继续" || text="Continue"] <<n [id="com.google.android.gm:id/my_ad_center_dialog"]',
+              snapshotUrls: [
+                'https://i.gkd.li/i/13255701',
+                'https://i.gkd.li/i/13724287',
+              ],
+            },
+            {
+              preKeys: [
+                2,
+              ],
+              key: 3,
+              matches: '[id="com.google.android.gm:id/my_ad_center_close_icon"]',
+              snapshotUrls: 'https://i.gkd.li/i/13263279',
+            },
+          ],
+          actionDelay: 150,
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+        },
+        {
+          enable: false,
+          key: 2,
+          name: '局部广告-信息流广告',
+          rules: [
+            {
+              fastQuery: true,
+              key: -1,
+              name: '点击广告扩展-1',
+              matches: '[id="com.google.android.gm:id/button_chip_ad_teaser_info_icon"]',
+              snapshotUrls: 'https://i.gkd.li/import/13255698',
+            },
+            {
+              fastQuery: true,
+              key: 0,
+              name: '点击广告扩展-2',
+              matches: '[id="com.google.android.gm:id/basic_ad_teaser_info_icon"]',
+              snapshotUrls: 'https://i.gkd.li/import/13255698',
+            },
+            {
+              preKeys: [
+                -1,
+                0,
+              ],
+              key: 1,
+              name: '广告中心-点击屏蔽',
+              matches: 'Button[text="屏蔽此广告"||text^="Block"]',
+              snapshotUrls: [
+                'https://i.gkd.li/import/13255700',
+                'https://i.gkd.li/import/13724271',
+              ],
+            },
+            {
+              preKeys: 1,
+              key: 2,
+              name: '点击继续确认屏蔽',
+              matches: 'Button[text="继续"||text="Continue"]',
+              snapshotUrls: [
+                'https://i.gkd.li/import/13255701',
+                'https://i.gkd.li/import/13724287',
+              ],
+            },
+            {
+              preKeys: 2,
+              key: 3,
+              fastQuery: true,
+              name: '关闭弹窗',
+              matches: '[id="com.google.android.gm:id/my_ad_center_close_icon"]',
+              snapshotUrls: 'https://i.gkd.li/import/13263279',
+            },
+          ],
+          actionDelay: 150,
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+        },
+      ],
+    },
+    {
+      id: 'com.huawei.hwid',
+      name: 'HMS Core',
+      groups: [
+        {
+          key: 1,
+          name: '全屏广告-弹窗广告',
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+          rules: [
+            {
+              fastQuery: true,
+              activityIds: [
+                'com.huawei.openalliance.ad.ppskit.activity.InnerPPSInterstitialAdActivity',
+                'com.huawei.openalliance.ad.ppskit.activity.InterstitialAdActivity',
+              ],
+              matches: '@[id*="interstitial_close"][clickable=true] +n * >n [text="广告"][visibleToUser=true]',
+              snapshotUrls: [
+                'https://i.gkd.li/i/12709068',
+                'https://i.gkd.li/i/24675884',
+                'https://i.gkd.li/i/24979139',
+              ],
+            },
+          ],
+          actionDelay: 150,
+        },
+        {
+          key: 2,
+          name: '全屏广告-页面中间跳出广告',
+          activityIds: [
+            'com.huawei.openalliance.ad.ppskit.activity.InnerPPSInterstitialAdActivity',
+          ],
+          rules: [
+            {
+              matches: '[id="com.huawei.hwid:id/interstitial_close"]',
+              snapshotUrls: [
+                'https://i.gkd.li/import/12709068',
+              ],
+            },
+          ],
+          enable: false,
+          actionDelay: 150,
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+        },
+      ],
+    },
+    {
+      id: 'com.google.android.youtube',
+      name: 'youtube',
+      groups: [
+        {
+          key: 1,
+          name: '全屏广告-视频播放-跳过广告',
+          rules: [
+            {
+              fastQuery: true,
+              key: 0,
+              activityIds: [
+                'com.google.android.apps.youtube.app.watchwhile.WatchWhileActivity',
+                'com.google.android.apps.youtube.app.watchwhile.MainActivity',
+                'com.google.android.youtube',
+              ],
+              matches: '[vid="skip_ad_button" || id="com.google.android.youtube:id/modern_skip_ad_text"]',
+              snapshotUrls: [
+                'https://i.gkd.li/i/13797491',
+                'https://i.gkd.li/i/12565261',
+                'https://i.gkd.li/i/13705106',
+              ],
+            },
+          ],
+          actionDelay: 150,
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+        },
+        {
+          key: 2,
+          name: '全屏广告-视频播放-赞助商广告',
+          fastQuery: true,
+          activityIds: [
+            'com.google.android.apps.youtube.app.watchwhile.WatchWhileActivity',
+            'com.google.android.apps.youtube.app.watchwhile.MainActivity',
+          ],
+          rules: [
+            {
+              matches: '@[desc="关闭广告面板" || desc="Close ad panel"] <<n [vid="panel_header"]',
+              snapshotUrls: [
+                'https://i.gkd.li/i/13797491',
+                'https://i.gkd.li/i/13705106',
+                'https://i.gkd.li/i/14784199',
+              ],
+            },
+          ],
+          actionDelay: 150,
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+        },
+        {
+          key: 3,
+          name: '局部广告',
+          rules: [
+            {
+              fastQuery: true,
+              activityIds: 'com.google.android.apps.youtube.app.watchwhile.MainActivity',
+              matches: '@ImageView[clickable=true][width<100 && height<100] <<n [vid="panel_header"]',
+              snapshotUrls: 'https://i.gkd.li/i/23787178',
+            },
+          ],
+          actionDelay: 150,
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+        },
+        {
+          key: 4,
+          name: '分段广告-播放页广告',
+          rules: [
+            {
+              key: 1,
+              fastQuery: true,
+              activityIds: 'com.google.android.apps.youtube.app.watchwhile.MainActivity',
+              matches: '@[vid="overflow_button"][clickable=true] <<n [vid="collapsible_ad_cta_overlay_container"]',
+              snapshotUrls: 'https://i.gkd.li/i/23790199',
+            },
+            {
+              key: 2,
+              preKeys: [
+                1,
+              ],
+              fastQuery: true,
+              activityIds: 'com.google.android.apps.youtube.app.watchwhile.MainActivity',
+              matches: '@[clickable=true] > [text="关闭"]',
+              snapshotUrls: 'https://i.gkd.li/i/23772979',
+            },
+          ],
+          actionDelay: 150,
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+        },
+      ],
+    },
+    {
+      id: 'com.duowan.kiwi',
+      name: '虎牙直播',
+      groups: [
+        {
+          key: 1,
+          name: '局部广告-直播间悬浮广告',
+          activityIds: 'com.duowan.kiwi.liveroom.ChannelPage',
+          rules: [
+            {
+              key: 0,
+              fastQuery: true,
+              matches: '[id="com.duowan.kiwi:id/ad_close"]',
+              snapshotUrls: [
+                'https://i.gkd.li/i/12901045',
+                'https://i.gkd.li/i/12901044',
+              ],
+            },
+            {
+              key: 1,
+              fastQuery: true,
+              matches: '[id="com.duowan.kiwi:id/game_header_close"]',
+              snapshotUrls: [
+                'https://i.gkd.li/i/13395604',
+                'https://i.gkd.li/i/13395606',
+              ],
+            },
+            {
+              key: 2,
+              fastQuery: true,
+              matches: '[id="com.duowan.kiwi:id/popup_banner"] >2 [id="com.duowan.kiwi:id/ui_count_down"]',
+              snapshotUrls: [
+                'https://i.gkd.li/i/13417245',
+              ],
+            },
+            {
+              key: 3,
+              fastQuery: true,
+              matches: '@ViewGroup[clickable=true][visibleToUser=true] <2 ViewGroup < FrameLayout <2 FrameLayout < [id="com.duowan.kiwi:id/miniapp_content_container"]',
+              snapshotUrls: 'https://i.gkd.li/i/13401266',
+            },
+          ],
+          actionDelay: 150,
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+        },
+        {
+          key: 2,
+          name: '全屏广告-弹窗广告',
+          fastQuery: true,
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+          rules: [
+            {
+              key: 0,
+              activityIds: '.homepage.Homepage',
+              matches: '[id="com.duowan.kiwi:id/animation_view"] + [id="com.duowan.kiwi:id/v_close"]',
+              snapshotUrls: 'https://i.gkd.li/i/13625453',
+            },
+          ],
+          actionDelay: 150,
+        },
+      ],
+    },
+    {
+      id: 'com.tmri.app.main',
+      name: '交管12123',
+      groups: [
+        {
+          key: 1,
+          name: '开屏广告',
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+          priorityTime: 10000,
+          rules: [
+            {
+              fastQuery: true,
+              matches: '[text*="跳过"][text.length<10][width<500 && height<300][visibleToUser=true]',
+              exampleUrls: 'https://e.gkd.li/6bbf28ed-9e78-4006-9225-49c07954ee45',
+              snapshotUrls: 'https://i.gkd.li/i/25207240',
+            },
+          ],
+          order: -10,
+          actionDelay: 150,
+        },
+      ],
+    },
+    {
+      id: 'com.quark.browser',
+      name: '夸克浏览器',
+      groups: [
+        {
+          key: 1,
+          name: '全屏广告-弹窗广告',
+          rules: [
+            {
+              fastQuery: true,
+              actionMaximum: 1,
+              activityIds: 'com.ucpro.BrowserActivity',
+              matches: 'ImageView[id="com.quark.browser:id/close_img"][clickable=true]',
+              snapshotUrls: 'https://i.gkd.li/i/13292571',
+            },
+          ],
+          actionDelay: 150,
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+        },
+        {
+          key: 2,
+          name: '局部广告',
+          rules: [
+            {
+              key: 0,
+              fastQuery: true,
+              activityIds: 'com.ucpro.BrowserActivity',
+              matches: '[vid="ad_close_layout_container" || vid="rel_close"][visibleToUser=true]',
+              exampleUrls: 'https://e.gkd.li/77db7983-bfe0-4701-a580-d5d77a017624',
+              snapshotUrls: [
+                'https://i.gkd.li/i/21967140',
+                'https://i.gkd.li/i/21967204',
+              ],
+            },
+            {
+              key: 1,
+              fastQuery: true,
+              activityIds: 'com.ucpro.BrowserActivity',
+              matches: '[vid="append_element_view_remove_ad_ll"][visibleToUser=true]',
+              exampleUrls: 'https://e.gkd.li/3a89486e-83c4-4032-bc07-4531921c9d09',
+              snapshotUrls: 'https://i.gkd.li/i/21967126',
+            },
+          ],
+          actionDelay: 150,
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+        },
+      ],
+    },
+    {
+      id: 'com.MobileTicket',
+      name: '铁路12306',
+      groups: [
+        {
+          key: 1,
+          name: '开屏广告',
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+          priorityTime: 10000,
+          rules: [
+            {
+              fastQuery: true,
+              matches: '[vid="tv_main_splash_skip" || vid="tv_skip"][visibleToUser=true]',
+              exampleUrls: 'https://e.gkd.li/9a9b71b2-0c52-4623-b53b-6dd07d0cbe7c',
+              snapshotUrls: [
+                'https://i.gkd.li/i/17580273',
+                'https://i.gkd.li/i/17656103',
+              ],
+            },
+          ],
+          order: -10,
+          actionDelay: 150,
+        },
+      ],
+    },
+    {
+      id: 'com.pwrd.steam.esports',
+      name: '完美世界电竞',
+      groups: [
+        {
+          key: 1,
+          name: '开屏广告',
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+          priorityTime: 10000,
+          rules: [
+            {
+              fastQuery: true,
+              matches: '[vid="rl_skip"][visibleToUser=true]',
+              exampleUrls: 'https://e.gkd.li/b7adf229-631c-4c27-a07b-eb6e0e1854af',
+              snapshotUrls: 'https://i.gkd.li/i/21808124',
+            },
+          ],
+          order: -10,
+          actionDelay: 150,
+        },
+      ],
+    },
+    {
+      id: 'com.tencent.mm',
+      name: '微信',
+      groups: [
+        {
+          key: 1,
+          name: '分段广告-朋友圈广告',
+          activityIds: [
+            '.plugin.sns.ui.SnsTimeLineUI',
+            '.plugin.sns.ui.improve.ImproveSnsTimelineUI',
+            '.plugin.profile.ui.ContactInfoUI',
+          ],
+          rules: [
+            {
+              key: 0,
+              fastQuery: true,
+              matches: [
+                '@LinearLayout[clickable=true] > [text="广告" || text="廣告" || text="Sponsored"][visibleToUser=true]',
+              ],
+              snapshotUrls: [
+                'https://i.gkd.li/i/13000395',
+                'https://i.gkd.li/i/12905837',
+                'https://i.gkd.li/i/13791200',
+                'https://i.gkd.li/i/16568338',
+              ],
+            },
+            {
+              key: 1,
+              fastQuery: true,
+              actionDelay: 300,
+              position: {
+                left: 'width * 0.9223',
+                top: 'height * 0.5',
+              },
+              anyMatches: [
+                '@LinearLayout >2 [text="广告"][visibleToUser=false]',
+                'RecyclerView > FrameLayout[childCount=1] > RelativeLayout > FrameLayout > LinearLayout > LinearLayout > LinearLayout > @LinearLayout[childCount=2][getChild(0).getChild(0).text!=null] > LinearLayout[index=1][clickable=false][visibleToUser=false]',
+              ],
+              snapshotUrls: [
+                'https://i.gkd.li/i/14783802',
+                'https://i.gkd.li/i/15531539',
+                'https://i.gkd.li/i/19665911',
+              ],
+              excludeSnapshotUrls: 'https://i.gkd.li/i/19717709',
+            },
+            {
+              key: 2,
+              matches: '[name$="RecyclerView"||name$="ListView"] >(1,2) RelativeLayout >3 LinearLayout > LinearLayout > LinearLayout[childCount=2] > LinearLayout[index=1][clickable=true][visibleToUser=true]',
+              snapshotUrls: [
+                'https://i.gkd.li/i/14647413',
+                'https://i.gkd.li/i/19633571',
+              ],
+            },
+            {
+              preKeys: [
+                0,
+                1,
+                2,
+              ],
+              key: 25,
+              name: '点击[关闭]',
+              fastQuery: true,
+              anyMatches: [
+                '[text^="关闭" || text*="Close" || text="關閉此廣告"][clickable=true][visibleToUser=true]',
+                '@LinearLayout[clickable=true] > [text="关闭该广告" || text*="Close"][visibleToUser=true]',
+                '@LinearLayout[index=1][clickable=true] <2 * < * - [text*="广告"]',
+                '@[text="关闭该广告"] -2 [text^="对这条广告不感兴趣"][visibleToUser=true]',
+              ],
+              snapshotUrls: [
+                'https://i.gkd.li/i/13926578',
+                'https://i.gkd.li/i/15531274',
+                'https://i.gkd.li/i/14207480',
+                'https://i.gkd.li/i/15137016',
+                'https://i.gkd.li/i/13791202',
+                'https://i.gkd.li/i/14783820',
+                'https://i.gkd.li/i/15284966',
+                'https://i.gkd.li/i/14647839',
+                'https://i.gkd.li/i/19666176',
+                'https://i.gkd.li/i/19633486',
+              ],
+            },
+            {
+              preKeys: [
+                25,
+              ],
+              key: 50,
+              name: '点击[关闭]',
+              matches: '[text*="关闭" || text="Close"][clickable=true]',
+              snapshotUrls: [
+                'https://i.gkd.li/i/12663984',
+                'https://i.gkd.li/i/12905846',
+                'https://i.gkd.li/i/14647940',
+                'https://i.gkd.li/i/14783534',
+              ],
+            },
+            {
+              preKeys: [
+                50,
+              ],
+              key: 75,
+              name: '点击[确认]',
+              fastQuery: true,
+              matches: '@[text="确认"][visibleToUser=true] -2 [text="不感兴趣原因"]',
+              snapshotUrls: 'https://i.gkd.li/i/14647940',
+            },
+          ],
+          actionDelay: 150,
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+        },
+        {
+          key: 2,
+          name: '开屏广告-微信小程序',
+          fastQuery: true,
+          matchTime: 10000,
+          forcedTime: 10000,
+          priorityTime: 10000,
+          activityIds: [
+            '.plugin.appbrand.ui.AppBrandUI',
+            '.plugin.appbrand.launching.AppBrandLaunchProxyUI',
+          ],
+          rules: [
+            {
+              actionDelay: 800,
+              matches: [
+                '[text="广告"][visibleToUser=true]',
+                '[text="跳过"][visibleToUser=true]',
+              ],
+              snapshotUrls: [
+                'https://i.gkd.li/i/12785183',
+                'https://i.gkd.li/i/13306883',
+                'https://i.gkd.li/i/13407275',
+                'https://i.gkd.li/i/15108441',
+              ],
+            },
+          ],
+          order: -10,
+          actionDelay: 150,
+          actionMaximum: 1,
+          resetMatch: 'app',
+        },
+        {
+          key: 3,
+          name: '局部广告-订阅号消息-推荐文章',
+          rules: [
+            {
+              activityIds: '.plugin.brandservice.ui.flutter.BizFlutterTLFlutterViewActivity',
+              matches: 'View[childCount=2] > View[desc$="推​荐​"][childCount=3] > ImageView[index=2][clickable=true][visibleToUser=true]',
+              snapshotUrls: 'https://i.gkd.li/i/14392392',
+            },
+          ],
+          actionDelay: 150,
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+        },
+        {
+          key: 4,
+          name: '分段广告-订阅号消息-视频推荐',
+          activityIds: '.plugin.brandservice.ui.flutter.BizFlutterTLFlutterViewActivity',
+          rules: [
+            {
+              key: 0,
+              name: '点击[X]',
+              matches: '[desc="订阅号消息"] +3 View >2 [visibleToUser=true] - View >3 ImageView[index=2][clickable=true]',
+              exampleUrls: 'https://m.gkd.li/57941037/b777c0b1-f8ed-4712-afd6-2e1a72243475',
+              snapshotUrls: 'https://i.gkd.li/i/14436176',
+            },
+            {
+              preKeys: 0,
+              key: 1,
+              name: '点击[不喜欢此类视频]',
+              matches: '[desc="不喜欢此类视频"][clickable=true]',
+              exampleUrls: 'https://m.gkd.li/57941037/39e8b378-9b55-4838-92af-b28f04402ca4',
+              snapshotUrls: 'https://i.gkd.li/i/14444654',
+            },
+            {
+              preKeys: 1,
+              key: 2,
+              name: '点击[确定]',
+              matches: '[desc="确定"][clickable=true]',
+              exampleUrls: 'https://m.gkd.li/57941037/590eb619-9987-4edf-98a8-17146ffeda10',
+              snapshotUrls: 'https://i.gkd.li/i/14436190',
+            },
+          ],
+          actionDelay: 150,
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+        },
+        {
+          key: 5,
+          name: '全屏广告-文档页面-腾讯文档APP弹窗',
+          rules: [
+            {
+              fastQuery: true,
+              activityIds: '.plugin.webview.ui.tools.MMWebViewUI',
+              matches: '@TextView[clickable=true] + * > [visibleToUser=true][text^="使用 APP"] <<n [id="android:id/content"]',
+              exampleUrls: 'https://m.gkd.li/57941037/2228f99e-e0a1-4915-864f-d60e3d8580a6',
+              snapshotUrls: 'https://i.gkd.li/i/14533286',
+            },
+          ],
+          actionDelay: 150,
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+        },
+        {
+          key: 6,
+          name: '分段广告-订阅号消息-推荐阅读',
+          activityIds: '.plugin.brandservice.ui.flutter.BizFlutterTLFlutterViewActivity',
+          rules: [
+            {
+              key: 0,
+              matches: 'View > Button > View[desc$="推​荐​"] > ImageView[index=1][clickable=true][visibleToUser=true]',
+              exampleUrls: 'https://m.gkd.li/101449500/5b815528-1ca2-4016-930e-a3cfb4e5e7ea',
+              snapshotUrls: 'https://i.gkd.li/i/14548701',
+            },
+            {
+              preKeys: [
+                0,
+              ],
+              key: 1,
+              matches: '[desc="不看此类内容"]',
+              snapshotUrls: 'https://i.gkd.li/i/14549566',
+            },
+            {
+              preKeys: [
+                1,
+              ],
+              key: 2,
+              matches: '[desc="确定"]',
+              snapshotUrls: 'https://i.gkd.li/i/14549567',
+            },
+          ],
+          actionDelay: 150,
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+        },
+        {
+          key: 7,
+          name: '分段广告-公众号文章内广告',
+          activityIds: [
+            '.plugin.brandservice.ui.timeline.preload.ui.TmplWebView',
+            '.plugin.webview.ui.tools.fts.MMSosWebViewUI',
+            '.plugin.webview.ui.tools.MMWebViewUI',
+          ],
+          rules: [
+            {
+              key: 0,
+              excludeMatches: [
+                '[text="不感兴趣" || text="与我无关" || text="感谢你的反馈"][visibleToUser=true]',
+              ],
+              matches: '@View[childCount<5][bottom<2000] > [text^="广告"][text.length<4][visibleToUser=true]',
+              exampleUrls: [
+                'https://e.gkd.li/e73bb653-cc79-455c-958b-38aff6687c37',
+                'https://e.gkd.li/5915f80b-66b9-4441-9d36-3caa3fe1be58',
+              ],
+              snapshotUrls: [
+                'https://i.gkd.li/i/12642232',
+                'https://i.gkd.li/i/13199281',
+                'https://i.gkd.li/i/14006180',
+                'https://i.gkd.li/i/17093010',
+                'https://i.gkd.li/i/16796663',
+                'https://i.gkd.li/i/16796725',
+                'https://i.gkd.li/i/16798663',
+                'https://i.gkd.li/i/15198455',
+                'https://i.gkd.li/i/17276697',
+              ],
+              excludeSnapshotUrls: [
+                'https://i.gkd.li/i/15198464',
+              ],
+            },
+            {
+              preKeys: [
+                0,
+              ],
+              key: 20,
+              matches: '[text="关闭此广告"][visibleToUser=true]',
+              snapshotUrls: [
+                'https://i.gkd.li/i/16796729',
+                'https://i.gkd.li/i/17113565',
+              ],
+            },
+            {
+              preKeys: [
+                0,
+              ],
+              key: 25,
+              excludeMatches: [
+                '[text="感谢你的反馈"][visibleToUser=true]',
+                '[text="关闭此广告"][visibleToUser=true]',
+              ],
+              matches: '[text="不感兴趣"][visibleToUser=true]',
+              snapshotUrls: [
+                'https://i.gkd.li/i/16796666',
+                'https://i.gkd.li/i/16798661',
+                'https://i.gkd.li/i/15198459',
+              ],
+              excludeSnapshotUrls: [
+                'https://i.gkd.li/i/15061424',
+                'https://i.gkd.li/i/16796729',
+              ],
+            },
+            {
+              preKeys: [
+                25,
+              ],
+              key: 50,
+              matches: '[text="与我无关"][visibleToUser=true]',
+              snapshotUrls: [
+                'https://i.gkd.li/i/16796674',
+                'https://i.gkd.li/i/16796732',
+                'https://i.gkd.li/i/16798658',
+                'https://i.gkd.li/i/15198461',
+              ],
+            },
+          ],
+          actionDelay: 150,
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+        },
+        {
+          key: 8,
+          name: '全屏广告-小程序弹窗广告',
+          matchTime: 20000,
+          actionCd: 300,
+          actionDelay: 300,
+          rules: [
+            {
+              fastQuery: true,
+              activityIds: '.plugin.appbrand.ui.AppBrandUI',
+              excludeMatches: '[text="跳过"][visibleToUser=true]',
+              matches: '@ImageView[visibleToUser=true][childCount=0][text=null] < FrameLayout[childCount=1] < FrameLayout[childCount=1] <2 FrameLayout[childCount=2] - FrameLayout >4 [text="广告"]',
+              exampleUrls: 'https://e.gkd.li/d2b12af6-c204-4da7-8553-4765ef8b8c31',
+              snapshotUrls: [
+                'https://i.gkd.li/i/13459614',
+                'https://i.gkd.li/i/16943989',
+                'https://i.gkd.li/i/16920797',
+              ],
+              excludeSnapshotUrls: 'https://i.gkd.li/i/16958795',
+            },
+          ],
+          actionMaximum: 1,
+          resetMatch: 'app',
+        },
+        {
+          enable: false,
+          key: 9,
+          name: '分段广告-朋友圈广告[英文]',
+          activityIds: 'com.tencent.mm.plugin.sns.ui.SnsTimeLineUI',
+          fastQuery: true,
+          rules: [
+            {
+              key: 0,
+              name: '点击广告卡片右上角[Sponsored]',
+              matches: 'ImageView - TextView[text="Sponsored"][clickable=true][id!=null]',
+              snapshotUrls: 'https://i.gkd.li/import/12905837',
+            },
+            {
+              preKeys: 0,
+              key: 1,
+              name: 'Sponsored story-点击[Close the ad]',
+              matches: '@LinearLayout[clickable=true][childCount=2] > TextView[text="Close the ad"]',
+              snapshotUrls: 'https://i.gkd.li/import/12905838',
+            },
+            {
+              preKeys: 1,
+              key: 2,
+              name: 'Reason for closing the ad - 点击[Close]',
+              matches: '[text="Reason for closing the ad"] +(2) [text="Close"]',
+              snapshotUrls: 'https://i.gkd.li/import/12905846',
+            },
+          ],
+          actionDelay: 150,
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+        },
+        {
+          key: 10,
+          name: '分段广告-朋友圈广告[繁体]',
+          activityIds: 'com.tencent.mm.plugin.sns.ui.SnsTimeLineUI',
+          fastQuery: true,
+          rules: [
+            {
+              key: 0,
+              name: '点击广告卡片右上角[廣告]',
+              matches: 'ImageView - TextView[text="廣告"][clickable=true][id!=null]',
+              snapshotUrls: 'https://i.gkd.li/import/13791200',
+            },
+            {
+              preKeys: 0,
+              key: 1,
+              name: '点击[關閉此廣告]',
+              matches: 'RelativeLayout[childCount=6] > TextView[text="關閉此廣告"]',
+              snapshotUrls: 'https://i.gkd.li/import/13791202',
+            },
+          ],
+          enable: false,
+          actionDelay: 150,
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+        },
+        {
+          enable: false,
+          key: 11,
+          name: '分段广告-订阅号文章广告',
+          activityIds: [
+            'com.tencent.mm.plugin.brandservice.ui.timeline.preload.ui.TmplWebView',
+          ],
+          rules: [
+            {
+              key: 1,
+              name: '广告类型1',
+              matches: [
+                'View[id="ad_container"] > View[childCount=1] >n @View > [id=null][text^="广告"][visibleToUser=true]',
+              ],
+              snapshotUrls: [
+                'https://i.gkd.li/import/12642232',
+                'https://i.gkd.li/import/13199281',
+                'https://i.gkd.li/import/12646837',
+                'https://i.gkd.li/import/12678937',
+                'https://i.gkd.li/import/12714427',
+              ],
+            },
+            {
+              key: 2,
+              name: '广告类型2',
+              matches: 'View[childCount=1] > @[id="feedbackTagContainer"][visibleToUser=true] > [id="feedbackTag"]',
+              snapshotUrls: [
+                'https://i.gkd.li/import/12700183',
+                'https://i.gkd.li/import/12701503',
+                'https://i.gkd.li/import/12714424',
+              ],
+            },
+          ],
+          actionDelay: 150,
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+        },
+        {
+          enable: false,
+          key: 12,
+          name: '分段广告-订阅号文章广告反馈',
+          activityIds: 'com.tencent.mm.plugin.brandservice.ui.timeline.preload.ui.TmplWebView',
+          rules: [
+            {
+              key: 1,
+              name: '点击不感兴趣',
+              matches: 'View > [id="feedbackTagContainer"][visibleToUser=true] + [id^="menu"] > [id="dislike"][text="不感兴趣"][visibleToUser=true]',
+              snapshotUrls: [
+                'https://i.gkd.li/import/12642234',
+                'https://i.gkd.li/import/12722301',
+                'https://i.gkd.li/import/12722331',
+              ],
+              action: 'clickCenter',
+            },
+            {
+              key: 2,
+              name: '点击与我无关',
+              matches: 'View > [id^="menu"] > [id="isdismatch"][text="与我无关"]',
+              snapshotUrls: [
+                'https://i.gkd.li/import/12642238',
+              ],
+            },
+            {
+              key: 3,
+              name: '点击关闭此广告',
+              matches: 'TextView[id="closeBtn"][text="关闭此广告"]',
+              snapshotUrls: 'https://i.gkd.li/import/12700191',
+            },
+          ],
+          actionDelay: 150,
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+        },
+        {
+          key: 13,
+          name: '全屏广告-微信小程序-开屏广告',
+          fastQuery: true,
+          matchTime: 10000,
+          activityIds: [
+            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI',
+            'com.tencent.mm.plugin.appbrand.launching.AppBrandLaunchProxyUI',
+          ],
+          rules: [
+            {
+              actionDelay: 800,
+              matches: [
+                'FrameLayout > TextView + FrameLayout > TextView[text="广告"]',
+                'FrameLayout > TextView + FrameLayout > TextView[text="跳过"]',
+              ],
+              snapshotUrls: [
+                'https://i.gkd.li/import/12701979',
+                'https://i.gkd.li/import/12777076',
+                'https://i.gkd.li/import/12785012',
+                'https://i.gkd.li/import/12785183',
+                'https://i.gkd.li/import/13306883',
+                'https://i.gkd.li/import/12785246',
+                'https://i.gkd.li/import/13407275',
+              ],
+            },
+          ],
+          enable: false,
+          actionDelay: 150,
+          actionMaximum: 1,
+          resetMatch: 'app',
+        },
+        {
+          enable: false,
+          key: 14,
+          name: '全屏广告-提瓦特助手小程序-弹窗广告',
+          activityIds: 'com.tencent.mm.plugin.appbrand.ui.AppBrandUI',
+          rules: [
+            {
+              key: 0,
+              matches: [
+                'RelativeLayout[childCount=1][clickable=true] > [text="提瓦特小助手"]',
+                'FrameLayout[childCount=5] + FrameLayout[childCount=2] >2 FrameLayout[childCount=1]',
+              ],
+              snapshotUrls: 'https://i.gkd.li/import/12926021',
+            },
+            {
+              key: 1,
+              matches: [
+                'FrameLayout > FrameLayout > FrameLayout > TextView[text="广告"]',
+                'FrameLayout[childCount=6] + FrameLayout[childCount=2] > FrameLayout > FrameLayout > ImageView',
+              ],
+              snapshotUrls: 'https://i.gkd.li/import/13459614',
+            },
+          ],
+          actionDelay: 150,
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+        },
+        {
+          enable: false,
+          key: 15,
+          name: '分段广告-小程序-内部广告',
+          activityIds: [
+            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI',
+          ],
+          fastQuery: true,
+          rules: [
+            {
+              key: 0,
+              name: '【广告】0',
+              matches: 'FrameLayout[childCount=3] >n FrameLayout > FrameLayout > [text="广告"][visibleToUser=true]',
+              excludeMatches: 'FrameLayout > TextView + FrameLayout > TextView[text="跳过"]',
+              snapshotUrls: [
+                'https://i.gkd.li/import/13199282',
+                'https://i.gkd.li/import/13407275',
+              ],
+            },
+            {
+              key: 1,
+              name: '【广告】1',
+              matches: 'Image[text="feedback_icon"] - [text="广告"]',
+              snapshotUrls: 'https://i.gkd.li/import/13378208',
+            },
+            {
+              preKeys: [
+                0,
+                1,
+              ],
+              key: 11,
+              name: '点击原因【不感兴趣】',
+              matches: '[text="不感兴趣"][visibleToUser=true]',
+              snapshotUrls: 'https://i.gkd.li/import/13200044',
+            },
+            {
+              preKeys: 11,
+              key: 12,
+              name: '点击原因【与我无关】',
+              matches: '[text="与我无关"][visibleToUser=true]',
+              snapshotUrls: 'https://i.gkd.li/import/13200048',
+            },
+          ],
+          actionDelay: 150,
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+        },
+        {
+          enable: false,
+          key: 16,
+          name: '全屏广告-小程序-京东购物',
+          actionDelay: 500,
+          actionMaximum: 1,
+          activityIds: 'com.tencent.mm.plugin.appbrand.ui.AppBrandUI',
+          rules: {
+            matches: '@Image -n * > View[text="可横向滚动"]',
+            action: 'clickCenter',
+            snapshotUrls: [
+              'https://i.gkd.li/import/13298294',
+            ],
+          },
+          matchTime: 10000,
+          resetMatch: 'app',
+        },
+      ],
+    },
+    {
+      id: 'com.unionpay',
+      name: '云闪付',
+      groups: [
+        {
+          key: 1,
+          name: '分段广告-支付完成界面卡片广告',
+          fastQuery: true,
+          activityIds: 'com.unionpay.activity.react.UPActivityReactNative',
+          rules: [
+            {
+              key: 0,
+              matches: '[id="bannerBox"] > @View[clickable=true] > [text="广告"]',
+              snapshotUrls: 'https://i.gkd.li/i/13070564',
+            },
+            {
+              preKeys: [
+                0,
+              ],
+              key: 1,
+              matches: '[text="关闭广告"]',
+              snapshotUrls: 'https://i.gkd.li/i/13070974',
+            },
+          ],
+          actionDelay: 150,
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+        },
+        {
+          key: 2,
+          name: '局部广告-右侧悬浮广告',
+          actionMaximum: 1,
+          resetMatch: 'app',
+          rules: [
+            {
+              fastQuery: true,
+              position: {
+                left: 'width * 0.8893',
+                top: 'width * 0.4607',
+              },
+              activityIds: 'com.unionpay.activity.UPActivityMain',
+              matches: '@[vid="frog_float"][visibleToUser=true] >2 [vid="close_view"]',
+              exampleUrls: 'https://m.gkd.li/57941037/0f4f6a7f-55ce-4f87-a4cb-97e9c7107359',
+              snapshotUrls: 'https://i.gkd.li/i/14586427',
+            },
+          ],
+          actionDelay: 150,
+          matchTime: 10000,
+        },
+        {
+          key: 3,
+          name: '局部广告-支付完成界面广告卡片',
+          fastQuery: true,
+          activityIds: 'com.unionpay.activity.react.UPActivityReactNative',
+          rules: [
+            {
+              key: 0,
+              matches: '[id="bannerBox"] > @View[clickable=true] > [text="广告"]',
+              snapshotUrls: 'https://i.gkd.li/import/13070564',
+            },
+            {
+              preKeys: 0,
+              key: 1,
+              matches: '[text="关闭广告"]',
+              snapshotUrls: 'https://i.gkd.li/import/13070974',
+            },
+          ],
+          enable: false,
+          actionDelay: 150,
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+        },
+        {
+          enable: false,
+          key: 4,
+          name: '全屏广告-访问位置请求弹窗',
+          fastQuery: true,
+          activityIds: [
+            'com.unionpay.base.UPDialog',
+          ],
+          rules: [
+            {
+              matches: '[text$="想访问您的位置信息"] < * +2 LinearLayout > [id="com.unionpay:id/btn_cancel"][visibleToUser=true]',
+              snapshotUrls: 'https://i.gkd.li/import/12695773',
+            },
+          ],
+          actionDelay: 150,
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+        },
+      ],
+    },
+    {
+      id: 'com.eg.android.AlipayGphone',
+      name: '支付宝',
+      groups: [
+        {
+          key: 1,
+          name: '全屏广告-弹窗广告',
+          rules: [
+            {
+              key: 0,
+              activityIds: 'com.eg.android.AlipayGphone.AlipayLogin',
+              matches: 'RelativeLayout[childCount=2][desc="全屏广告"] ImageView[desc="关闭"]',
+              snapshotUrls: 'https://i.gkd.li/i/14034152',
+            },
+            {
+              key: 1,
+              fastQuery: true,
+              activityIds: 'com.alipay.mobile.nebulax.integration.mpaas.activity.NebulaActivity$Main',
+              matches: 'WebView > View > View > View > View > @TextView[clickable=true][visibleToUser=true][text=""] <<n [id="com.alipay.mobile.nebula:id/h5_pc_container"]',
+              exampleUrls: 'https://e.gkd.li/ebbd606a-0e21-4fc5-b0c3-49e4d87d065c',
+              snapshotUrls: 'https://i.gkd.li/i/16812751',
+            },
+            {
+              key: 2,
+              fastQuery: true,
+              activityIds: 'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
+              matches: '@[text*="跳过"] + [visibleToUser=true][text^="账单分期还"] <<n [id="com.alipay.mobile.nebula:id/h5_pc_container"]',
+              exampleUrls: 'https://e.gkd.li/cc064c84-75a9-4447-b01b-9d5597515093',
+              snapshotUrls: 'https://i.gkd.li/i/18409779',
+            },
+            {
+              key: 3,
+              activityIds: 'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
+              matches: 'Image[text="关闭弹屏"]',
+              snapshotUrls: 'https://i.gkd.li/i/22531246',
+            },
+            {
+              key: 4,
+              fastQuery: true,
+              activityIds: '.AlipayLogin',
+              matches: '@[text="我知道了"][clickable=true] -n [text^="用碰一下支付"]',
+              snapshotUrls: 'https://i.gkd.li/i/24563264',
+            },
+          ],
+          actionDelay: 150,
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+        },
+        {
+          key: 2,
+          name: '分段广告-扫码乘车后出现的广告',
+          fastQuery: true,
+          activityIds: 'com.alipay.android.phone.wallet.aptrip.ui.activity.result.ResultPageActivityV2',
+          rules: [
+            {
+              key: 0,
+              name: '点击[展开更多]',
+              matches: '@[desc="展开更多选项"] - * >2 [text="广告"]',
+              exampleUrls: 'https://m.gkd.li/57941037/d7c12df8-a92e-45be-a462-bef23ca9b5fc',
+              snapshotUrls: 'https://i.gkd.li/i/14546044',
+            },
+            {
+              key: 1,
+              preKeys: [
+                0,
+              ],
+              name: '点击[对该内容不感兴趣]',
+              matches: '@RelativeLayout[clickable=true] >2 [text$="内容不感兴趣"]',
+              exampleUrls: 'https://m.gkd.li/57941037/7008e1da-738c-4790-9f12-6a5155d42c47',
+              snapshotUrls: [
+                'https://i.gkd.li/i/14546047',
+                'https://i.gkd.li/i/15209602',
+              ],
+            },
+          ],
+          actionDelay: 150,
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+        },
+        {
+          key: 3,
+          name: '分段广告-服务消息页面卡片广告',
+          fastQuery: true,
+          activityIds: [
+            'com.alipay.android.phone.messageboxapp.ui.MsgBoxTabActivity',
+            'com.alipay.android.phone.msgboxapp.ui.activity.MBoxTabPageActivity',
+          ],
+          rules: [
+            {
+              key: 0,
+              matches: '@[clickable=true] > [text="广告"]',
+              exampleUrls: 'https://m.gkd.li/57941037/c3e08729-6d97-4a87-bfc3-1e38dd95c384',
+              snapshotUrls: [
+                'https://i.gkd.li/i/14787644',
+                'https://i.gkd.li/i/23935865',
+              ],
+            },
+            {
+              preKeys: [
+                0,
+              ],
+              key: 1,
+              matches: '@[clickable=true] >2 [text="不感兴趣"]',
+              exampleUrls: 'https://m.gkd.li/57941037/64c8c27d-23de-43b1-a87b-e2107b644eb1',
+              snapshotUrls: [
+                'https://i.gkd.li/i/14787585',
+                'https://i.gkd.li/i/23935930',
+              ],
+            },
+          ],
+          actionDelay: 150,
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+        },
+        {
+          key: 4,
+          name: '局部广告-卡片广告',
+          fastQuery: true,
+          rules: [
+            {
+              key: 0,
+              matchRoot: true,
+              forcedTime: 10000,
+              activityIds: [
+                'com.alipay.mobile.nebulax.integration.mpaas.activity.NebulaActivity$Main',
+                'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
+              ],
+              matches: 'WebView[text="基金"] >(2,3) View[childCount=3] > @TextView[clickable=true][visibleToUser=true][text=""] <<n [id="com.alipay.mobile.nebula:id/h5_pc_container"]',
+              exampleUrls: 'https://m.gkd.li/57941037/5df9b6fb-7455-492c-a726-fb6a42266a02',
+              snapshotUrls: [
+                'https://i.gkd.li/i/14907533',
+                'https://i.gkd.li/i/15144834',
+                'https://i.gkd.li/i/15220394',
+                'https://i.gkd.li/i/15231403',
+              ],
+            },
+            {
+              key: 1,
+              activityIds: 'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
+              matches: 'View[childCount=3] >4 View[childCount=6] > @TextView[index=2][clickable=true][visibleToUser=true] <<n [id="com.alipay.mobile.nebula:id/h5_pc_container"]',
+              exampleUrls: 'https://m.gkd.li/57941037/2d714755-efe9-4c63-8187-7f9b7a5a199c',
+              snapshotUrls: 'https://i.gkd.li/i/15144844',
+            },
+            {
+              key: 2,
+              name: '余额宝广告',
+              activityIds: 'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
+              matches: '@TextView[width<50 && height<50] -n [text="去看看"]',
+              snapshotUrls: 'https://i.gkd.li/i/23054580',
+            },
+            {
+              key: 3,
+              name: '余额宝转出-询问转出原因',
+              activityIds: 'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
+              matches: '@TextView[text="15天内不再询问"][clickable=true] -n [text$="转出原因"]',
+              snapshotUrls: 'https://i.gkd.li/i/24229300',
+            },
+          ],
+          actionDelay: 150,
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+        },
+        {
+          key: 5,
+          name: '开屏广告-小程序开屏广告',
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+          priorityTime: 10000,
+          rules: [
+            {
+              fastQuery: true,
+              activityIds: 'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity$XRiverLite1',
+              matches: '@View[id=null][text=null][childCount=0][visibleToUser=true] < ViewGroup[id=null][text=null][childCount=1][index=parent.childCount.minus(1)] <7 ViewGroup <2 ViewGroup < ViewGroup < LinearLayout < RelativeLayout < [id="android:id/content"]',
+              exampleUrls: 'https://e.gkd.li/a243e31f-f1b5-4689-8d1a-c53250be651e',
+              snapshotUrls: 'https://i.gkd.li/i/17141999',
+            },
+          ],
+          order: -10,
+          actionDelay: 150,
+        },
+        {
+          key: 6,
+          name: '局部广告-直播悬浮窗',
+          rules: [
+            {
+              key: 0,
+              fastQuery: true,
+              position: {
+                left: 'width * 0.8893',
+                top: 'width * 0.1230',
+              },
+              activityIds: 'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
+              matches: '@[id="com.alipay.mobile.beevideo:id/fl_bee_player_view_container"][childCount=2] > [id="com.alipay.mobile.beevideo:id/rl_player_poster"][visibleToUser=true]',
+              exampleUrls: 'https://e.gkd.li/3698e238-f39b-47ce-b0df-e2e47c15b400',
+              snapshotUrls: 'https://i.gkd.li/i/21467483',
+              excludeSnapshotUrls: 'https://i.gkd.li/i/23763580',
+            },
+            {
+              key: 1,
+              activityIds: 'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
+              matches: '@TextView[clickable=true][width<110 && height<110] +n [text="产品动态"]',
+              snapshotUrls: 'https://i.gkd.li/i/24548034',
+            },
+          ],
+          actionDelay: 150,
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+        },
+        {
+          key: 7,
+          name: '全屏广告-小程序-12306',
+          activityIds: 'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
+          rules: [
+            {
+              key: 0,
+              matches: '[desc="推荐广告"] > [desc="展开更多选项"][visibleToUser=true]',
+              action: 'clickCenter',
+              snapshotUrls: 'https://i.gkd.li/import/13763314',
+            },
+            {
+              preKeys: 0,
+              key: 1,
+              fastQuery: true,
+              matches: '[text="对该内容不感兴趣"]',
+              action: 'clickCenter',
+              snapshotUrls: 'https://i.gkd.li/import/13763315',
+            },
+          ],
+          enable: false,
+          actionDelay: 150,
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+        },
+      ],
+    },
+    {
+      id: 'com.icbc',
+      name: '中国工商银行',
+      groups: [
+        {
+          key: 1,
+          name: '全屏广告-弹窗广告',
+          fastQuery: true,
+          actionMaximum: 1,
+          resetMatch: 'app',
+          rules: [
+            {
+              activityIds: '.activity.main.MainActivity',
+              matches: '[id="com.icbc:id/tv_time"][text*="跳过"][text.length<=6]',
+              snapshotUrls: 'https://i.gkd.li/i/13330431',
+            },
+          ],
+          actionDelay: 150,
+          matchTime: 10000,
+        },
+        {
+          key: 2,
+          name: '局部广告-右下角浮标广告',
+          rules: [
+            {
+              fastQuery: true,
+              activityIds: [
+                '.activity.web.ICBCWebView',
+                '.activity.main.MainActivity',
+              ],
+              matches: '[vid="iv_close_task_center"]',
+              snapshotUrls: [
+                'https://i.gkd.li/i/22616307',
+                'https://i.gkd.li/i/23227312',
+              ],
+            },
+          ],
+          actionDelay: 150,
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+        },
+      ],
+    },
+    {
+      id: 'com.chinamworld.main',
+      name: '中国建设银行',
+      groups: [
+        {
+          key: 1,
+          name: '开屏广告',
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+          priorityTime: 10000,
+          rules: [
+            {
+              fastQuery: true,
+              matches: [
+                '[vid="ll_load"][visibleToUser=true]',
+                '[vid="skip"][visibleToUser=true]',
+              ],
+              exampleUrls: 'https://e.gkd.li/69567942-f5a1-40f0-b4b6-7f8bf2348052',
+              snapshotUrls: 'https://i.gkd.li/i/20649289',
+            },
+          ],
+          order: -10,
+          actionDelay: 150,
+        },
+        {
+          key: 2,
+          name: '全屏广告-弹窗广告',
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+          rules: [
+            {
+              fastQuery: true,
+              activityIds: 'com.ccb.start.view.startdialog.StartDialogActivity',
+              matches: [
+                '[vid="tip_view_pager"][visibleToUser=true]',
+                '[vid="close"][visibleToUser=true]',
+              ],
+              exampleUrls: 'https://e.gkd.li/d1f24a66-8d46-4c0d-9ca9-ac5b540a6548',
+              snapshotUrls: 'https://i.gkd.li/i/20649291',
+            },
+          ],
+          actionDelay: 150,
+        },
+      ],
+    },
+    {
+      id: 'com.zidongdianji',
+      name: '自动点击器',
+      groups: [
+        {
+          key: 1,
+          name: '分段广告-卡片广告',
+          fastQuery: true,
+          matchRoot: true,
+          forcedTime: 10000,
+          activityIds: 'com.autoclicker.clicker.MainActivity',
+          rules: [
+            {
+              key: 1,
+              matches: 'WebView >3 View[childCount=2] > View[childCount=4] > View[childCount=1] > @Image[childCount=0][visibleToUser=true][text=""] <<n [vid="native_ad_container_top" || vid="rv_record"]',
+              snapshotUrls: [
+                'https://i.gkd.li/i/14782886',
+                'https://i.gkd.li/i/16646833',
+              ],
+            },
+            {
+              key: 3,
+              position: {
+                left: 'width * 0.9481',
+                top: 'width * 0.0778',
+              },
+              matches: 'WebView > View[childCount=2] > TextView[text!=null][visibleToUser=false] + @View[visibleToUser=true][childCount=0] <<n [vid="rv_record"]',
+              exampleUrls: 'https://e.gkd.li/ab8308a9-a237-49ee-8ed5-38e6d543acf0',
+              snapshotUrls: 'https://i.gkd.li/i/16742931',
+            },
+            {
+              key: 4,
+              fastQuery: true,
+              matches: '@ImageView[clickable=true][width<80 && height<80] <2 LinearLayout +2 LinearLayout > [text="详情点击"][visibleToUser=true]',
+              exampleUrls: 'https://e.gkd.li/029e9494-fb0a-4752-8711-1f6e68684ef5',
+              snapshotUrls: 'https://i.gkd.li/i/24336331',
+            },
+            {
+              preKeys: [
+                1,
+                3,
+                4,
+              ],
+              key: 2,
+              matches: '@[clickable=true] >n [text="不感兴趣"]',
+              exampleUrls: 'https://e.gkd.li/560a7da4-64f5-4dc7-899c-60856241662f',
+              snapshotUrls: [
+                'https://i.gkd.li/i/14783475',
+                'https://i.gkd.li/i/24336327',
+              ],
+            },
+          ],
+          actionDelay: 150,
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+        },
+        {
+          key: 2,
+          name: '局部广告-卡片式广告',
+          rules: [
+            {
+              key: 0,
+              activityIds: 'com.bytedance.sdk.openadsdk.core.dislike.ui',
+              matches: '@LinearLayout > TextView[id=`com.byted.pangle:id/tt_item_tv`][text=`不感兴趣`]',
+            },
+            {
+              key: 1,
+              activityIds: 'com.autoclicker.clicker.MainActivity',
+              matches: 'Image < @View + View > View > [text="广告"]',
+              snapshotUrls: 'https://i.gkd.li/import/13761239',
+            },
+          ],
+          enable: false,
+          actionDelay: 150,
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+        },
+      ],
+    },
+    {
+      id: 'com.tencent.androidqqmail',
+      name: 'QQ邮箱',
+      groups: [
+        {
+          key: 1,
+          name: '分段广告-列表卡片广告',
+          fastQuery: true,
+          activityIds: 'com.tencent.qqmail.fragment.base.MailFragmentActivity',
+          rules: [
+            {
+              key: 0,
+              name: '英文版邮箱广告-点击Ads',
+              matches: '[id="com.tencent.androidqqmail:id/advertise_view_ad"]',
+              snapshotUrls: 'https://i.gkd.li/i/12842757',
+            },
+            {
+              name: '英文版邮箱广告-点击Not interested',
+              preKeys: [
+                0,
+              ],
+              matches: '@FrameLayout > TextView[text="Not interested"]',
+              snapshotUrls: 'https://i.gkd.li/i/12842775',
+            },
+            {
+              key: 1,
+              name: '点击[广告]',
+              matches: 'LinearLayout > TextView + @LinearLayout[id!=null][clickable=true] > [text="广告"]',
+              snapshotUrls: 'https://i.gkd.li/i/12775857',
+            },
+            {
+              key: 2,
+              fastQuery: true,
+              matches: '[vid="btn_advertise_click_area"]',
+              exampleUrls: 'https://e.gkd.li/acce3df3-9773-4b42-b468-4724a7851efe',
+              snapshotUrls: 'https://i.gkd.li/i/17908070',
+            },
+            {
+              key: 3,
+              fastQuery: true,
+              matches: 'ImageView < LinearLayout[width<130 && height<100][id!=null] < @FrameLayout[clickable=true][id!=null] - [text="广告"]',
+              snapshotUrls: 'https://i.gkd.li/i/24559942',
+            },
+            {
+              preKeys: [
+                0,
+                1,
+                2,
+                3,
+              ],
+              key: 9,
+              name: '点击[不感兴趣]',
+              matches: '[text="不感兴趣"]',
+              snapshotUrls: [
+                'https://i.gkd.li/i/12775862',
+                'https://i.gkd.li/i/15051479',
+                'https://i.gkd.li/i/17908078',
+              ],
+            },
+          ],
+          actionDelay: 150,
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+        },
+        {
+          key: 2,
+          name: '局部广告-列表卡片广告',
+          fastQuery: true,
+          activityIds: 'com.tencent.qqmail.fragment.base.MailFragmentActivity',
+          rules: [
+            {
+              key: 0,
+              name: '英文版邮箱广告-点击Ads',
+              matches: [
+                '[id="com.tencent.androidqqmail:id/advertise_view_ad"]',
+              ],
+              snapshotUrls: 'https://i.gkd.li/import/12842757',
+            },
+            {
+              name: '英文版邮箱广告-点击Not interested',
+              preKeys: [
+                0,
+              ],
+              matches: '@FrameLayout > TextView[text="Not interested"]',
+              snapshotUrls: 'https://i.gkd.li/import/12842775',
+            },
+            {
+              key: 1,
+              name: '点击[广告]',
+              matches: 'LinearLayout > TextView + @LinearLayout[id!=null][clickable=true] > [text="广告"]',
+              snapshotUrls: 'https://i.gkd.li/import/12775857',
+            },
+            {
+              preKeys: [
+                0,
+                1,
+              ],
+              key: 9,
+              name: '点击[不感兴趣]',
+              matches: '[text="赞助商提供的广告"] < FrameLayout + @FrameLayout > [text="不感兴趣"]',
+              snapshotUrls: 'https://i.gkd.li/import/12775862',
+            },
+          ],
+          enable: false,
+          actionDelay: 150,
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+        },
+      ],
+    },
+    {
+      id: 'com.UCMobile',
+      name: 'UC浏览器',
+      groups: [
+        {
+          key: 1,
+          name: '开屏广告',
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+          actionMaximumKey: 0,
+          priorityTime: 10000,
+          ignoreGlobalGroupMatch: true,
+          rules: [
+            {
+              key: 1,
+              matches: '[id="android:id/content"] > FrameLayout[childCount=4] >3 FrameLayout[childCount=4] > RelativeLayout[childCount=1] > View[childCount=0][text=null][clickable=true]',
+              snapshotUrls: 'https://i.gkd.li/i/13197655',
+            },
+            {
+              key: 2,
+              fastQuery: true,
+              position: {
+                left: 'width * 0.9',
+                top: 'width * 0.1676',
+              },
+              matches: '[id="com.UCMobile.adn_jingdong_sdk:id/animation_view"]',
+              exampleUrls: 'https://e.gkd.li/92da64ad-5b08-4343-bec2-bb6a7e0bb92d',
+              snapshotUrls: 'https://i.gkd.li/i/16494884',
+            },
+          ],
+          order: -10,
+          actionDelay: 150,
+        },
+        {
+          key: 2,
+          name: '分段广告-信息流广告',
+          activityIds: 'com.uc.browser.InnerUCMobile',
+          rules: [
+            {
+              key: 0,
+              matches: 'TextView[text="广告"] +n ImageView[desc="不感兴趣"][visibleToUser=true]',
+              snapshotUrls: [
+                'https://i.gkd.li/i/12880737',
+                'https://i.gkd.li/i/12881751',
+              ],
+            },
+            {
+              preKeys: [
+                0,
+              ],
+              key: 1,
+              matches: '[text^="屏蔽"][text$="广告"]',
+              snapshotUrls: [
+                'https://i.gkd.li/i/12880772',
+                'https://i.gkd.li/i/12881307',
+              ],
+            },
+          ],
+          actionDelay: 150,
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+        },
+        {
+          key: 3,
+          name: '全屏广告-信息流广告',
+          activityIds: 'com.uc.browser.InnerUCMobile',
+          rules: [
+            {
+              key: 0,
+              matches: 'TextView[text="广告"] +n ImageView[desc="不感兴趣"][visibleToUser=true]',
+              snapshotUrls: [
+                'https://i.gkd.li/import/12880737',
+                'https://i.gkd.li/import/12881751',
+              ],
+            },
+            {
+              preKeys: [
+                0,
+              ],
+              key: 1,
+              matches: '[text^="屏蔽"][text$="广告"]',
+              snapshotUrls: [
+                'https://i.gkd.li/import/12880772',
+                'https://i.gkd.li/import/12881307',
+              ],
+            },
+          ],
+          enable: false,
+          actionDelay: 150,
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
         },
       ],
     },
