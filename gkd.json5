@@ -1,7 +1,7 @@
 {
   id: 20261113,
   name: '本地订阅-开屏广告',
-  version: 30,
+  version: 31,
   author: 'local',
   globalGroups: [],
   apps: [
@@ -1439,6 +1439,88 @@
             {
               key: 0,
               matches: '[vid="countdown"]',
+            },
+          ],
+        },
+        {
+          key: 1,
+          name: '全屏广告-弹窗广告',
+          matchTime: 10000,
+          actionMaximum: 1,
+          actionDelay: 150,
+          resetMatch: 'app',
+          rules: [
+            {
+              key: 0,
+              activityIds: [
+                'com.baidu.netdisk.business.guide.dialog.lifeproduct.',
+                'com.baidu.netdisk.ui.MainActivity',
+                'com.baidu.netdisk.ui.Navigate',
+              ],
+              matches: '[vid="iv_close"]',
+            },
+          ],
+        },
+        {
+          key: 2,
+          name: '局部广告-卡片广告',
+          matchTime: 10000,
+          actionMaximum: 1,
+          actionDelay: 150,
+          resetMatch: 'app',
+          rules: [
+            {
+              key: 0,
+              activityIds: '.video.VideoPlayerActivity',
+              matches: '[vid="rl_ad_root"] > [vid="iv_close"][visibleToUser=true]',
+            },
+          ],
+        },
+        {
+          key: 3,
+          name: '局部广告-悬浮广告',
+          matchTime: 10000,
+          actionMaximum: 1,
+          actionDelay: 150,
+          resetMatch: 'app',
+          rules: [
+            {
+              key: 0,
+              activityIds: 'com.baidu.netdisk.ui.MainActivity',
+              matches: '[vid="float_btn_close"][clickable=true][visibleToUser=true]',
+            },
+          ],
+        },
+        {
+          key: 4,
+          name: '分段广告-暂不开启自动备份',
+          matchTime: 10000,
+          actionMaximum: 1,
+          actionDelay: 150,
+          resetMatch: 'app',
+          rules: [
+            {
+              key: 0,
+              activityIds: '.ui.NewQuickSettingsActivity',
+              matches: [
+                '[text="开启安全备份"][visibleToUser=true]',
+                '[text="暂不开启"][visibleToUser=true]',
+              ],
+            },
+          ],
+        },
+        {
+          key: 5,
+          name: '开屏广告-文本跳过',
+          activityIds: 'com.baidu.netdisk.ui.MainActivity',
+          matchTime: 10000,
+          actionMaximum: 1,
+          actionDelay: 150,
+          resetMatch: 'app',
+          rules: [
+            {
+              key: 0,
+              matches: '[text^="跳过"][text.length<=6][width<500 && height<300][visibleToUser=true]',
             },
           ],
         },
