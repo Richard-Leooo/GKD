@@ -1,7 +1,7 @@
 {
   id: 20261113,
   name: '本地订阅-开屏广告',
-  version: 29,
+  version: 30,
   author: 'local',
   globalGroups: [],
   apps: [
@@ -1380,74 +1380,6 @@
       ],
     },
     {
-      id: 'com.qdsj.zxt.hzjc',
-      name: '新大师兄影视',
-      groups: [
-        {
-          key: 0,
-          name: '开屏广告',
-          order: -10,
-          matchTime: 10000,
-          actionMaximum: 1,
-          actionDelay: 200,
-          resetMatch: 'app',
-          rules: [
-            {
-              key: 0,
-              matches: '[desc="splash-circle-skip_hotAreaView"]',
-            },
-            {
-              key: 1,
-              matches: '[vid="sdm_myoffer_splash_skip_area"]',
-            },
-            {
-              key: 2,
-              action: 'clickCenter',
-              matches: '[vid="ms_skipView_container"]',
-            },
-          ],
-        },
-        {
-          key: 1,
-          name: '广告落地页-关闭',
-          order: -9,
-          activityIds: 'com.qdsj.zxt.hzjc.MainActivity',
-          matchTime: 30000,
-          actionMaximum: 6,
-          actionDelay: 1000,
-          resetMatch: 'app',
-          rules: [
-            {
-              key: 0,
-              action: 'clickCenter',
-              matches: [
-                '[text="上滑或点击按钮查看详情"][visibleToUser=true]',
-                'ImageView[width>50 && width<90][height>50 && height<90][visibleToUser=true]',
-              ],
-            },
-          ],
-          forcedTime: 8000,
-          actionCd: 700,
-        },
-        {
-          key: 2,
-          name: '弹窗-必读通告',
-          order: -8,
-          activityIds: 'com.qdsj.zxt.hzjc.MainActivity',
-          matchTime: 30000,
-          actionMaximum: 1,
-          actionDelay: 1000,
-          resetMatch: 'app',
-          rules: [
-            {
-              key: 0,
-              matches: '[desc="我知道了"][clickable=true]',
-            },
-          ],
-        },
-      ],
-    },
-    {
       id: 'com.ss.android.auto',
       name: '懂车帝',
       groups: [
@@ -1486,6 +1418,48 @@
             {
               key: 0,
               matches: '[vid="welcome_advertise_close"]',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'com.baidu.netdisk',
+      name: '百度网盘',
+      groups: [
+        {
+          key: 0,
+          name: '开屏广告',
+          activityIds: 'com.baidu.netdisk.ui.MainActivity',
+          matchTime: 10000,
+          actionMaximum: 1,
+          actionDelay: 200,
+          resetMatch: 'app',
+          rules: [
+            {
+              key: 0,
+              matches: '[vid="countdown"]',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'com.wuba.zhuanzhuan',
+      name: '转转',
+      groups: [
+        {
+          key: 0,
+          name: '全屏广告-弹窗广告',
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+          actionDelay: 150,
+          rules: [
+            {
+              key: 0,
+              activityIds: 'com.zhuanzhuan.module.reach.channel.impl.uicode.ReachDialogActivity',
+              matches: '[id="android:id/content"] > ViewGroup[childCount=3] >2 ViewGroup[childCount>1] > ImageView[clickable=true][index=parent.childCount.minus(1)]',
             },
           ],
         },
