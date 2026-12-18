@@ -1,7 +1,7 @@
 {
   id: 20261113,
   name: '本地订阅-开屏广告',
-  version: 34,
+  version: 35,
   author: 'local',
   globalGroups: [],
   apps: [
@@ -6323,6 +6323,21 @@
               key: 0,
               activityIds: 'com.zhuanzhuan.module.reach.channel.impl.uicode.ReachDialogActivity',
               matches: '[id="android:id/content"] > ViewGroup[childCount=3] >2 ViewGroup[childCount>1] > ImageView[clickable=true][index=parent.childCount.minus(1)]',
+            },
+          ],
+        },
+        {
+          key: 1,
+          name: '开屏广告',
+          activityIds: 'com.wuba.zhuanzhuan.presentation.view.activity.LaunchActivity',
+          matchTime: 10000,
+          actionMaximum: 1,
+          actionDelay: 150,
+          resetMatch: 'app',
+          rules: [
+            {
+              key: 0,
+              matches: '[vid="action_layout_click"]',
             },
           ],
         },
